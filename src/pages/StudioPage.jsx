@@ -32,7 +32,7 @@ export default function StudioPage() {
               <li key={design.id}>
                 <img src={design.image_url} alt={design.title || t("studio.untitled")} loading="lazy" width="1200" height="750" />
                 <p className="mono">
-                  {design.title || t("studio.untitled")} · {design.name || t("doodles.anonymous")}
+                  {design.title || t("studio.untitled")} · {design.name}
                 </p>
               </li>
             ))}

@@ -19,12 +19,8 @@ export async function fetchDesigns() {
   return data;
 }
 
-// the footer shows on every page: load the approved wall once per visit
-let wall = null;
-export const loadWall = () => (wall ??= fetchDesigns().catch(() => []));
-
 export async function submitDesign({ name, title, blob }) {
-  const row = { name: name?.trim() || null, title: title?.trim() || null };
+  const row = { name: name.trim(), title: title.trim() || null };
   if (MOCK) {
     const record = { ...row, id: crypto.randomUUID(), created_at: new Date().toISOString(), image_url: URL.createObjectURL(blob), approved: false };
     mockRows.push(record);

@@ -10,7 +10,6 @@ import { asset, copyText, cx } from "@/lib/utils";
 import Artboard from "@/components/ui/Artboard";
 import BrandLogo from "@/components/ui/BrandLogo";
 import BrandMark from "@/components/ui/BrandMark";
-import DoodleWall from "./DoodleWall";
 import Button from "@/components/ui/Button";
 import EasterEgg from "@/components/ui/EasterEgg";
 import { Icon } from "@/components/ui/Icon";
@@ -132,8 +131,6 @@ export default function Footer() {
           </span>
         </div>
       </div>
-
-      <DoodleWall />
     </Artboard>
   );
 }

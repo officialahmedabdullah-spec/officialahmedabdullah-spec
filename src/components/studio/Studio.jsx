@@ -541,6 +541,7 @@ function SendDesign({ canvasRef, dirty }) {
     event.preventDefault();
     if (trap) return setStatus("sent"); // bots fill the hidden field
     if (!dirty) return setError(t("studio.send.empty"));
+    if (name.trim().length < 2) return setError(t("studio.send.needName"));
     setError("");
     setStatus("sending");
     try {
