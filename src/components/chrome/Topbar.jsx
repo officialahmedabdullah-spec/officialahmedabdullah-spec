@@ -10,6 +10,7 @@ import { useLanguage } from "@/i18n/LanguageContext";
 import { cx } from "@/lib/utils";
 import BrandMark from "@/components/ui/BrandMark";
 import { Icon } from "@/components/ui/Icon";
+import MegaMenu from "./MegaMenu";
 import SearchDialog, { shortcutLabel, useSearchShortcut } from "./SearchDialog";
 import styles from "./Topbar.module.css";
 
@@ -92,11 +93,15 @@ export default function Topbar({ layersOpen, onToggleLayers }) {
       </Link>
 
       <nav className={styles.menu} aria-label={t("topbar.main")}>
-        {pages.map((page) => (
-          <NavLink key={page.to} to={page.to} end={page.to === "/"} className={styles.menuLink}>
-            {page.label}
-          </NavLink>
-        ))}
+        {pages.map((page) =>
+          page.to === "/services" ? (
+            <MegaMenu key={page.to} page={page} />
+          ) : (
+            <NavLink key={page.to} to={page.to} end={page.to === "/"} className={styles.menuLink}>
+              {page.label}
+            </NavLink>
+          )
+        )}
       </nav>
 
       <span className={cx(styles.doc, "mono")} aria-hidden="true">

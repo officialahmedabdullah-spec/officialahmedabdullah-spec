@@ -1,0 +1,227 @@
+.wrap {
+  display: flex;
+  align-items: center;
+}
+
+/* same look as the other top-bar links (Topbar.module.css → .menuLink) */
+.link {
+  position: relative;
+  padding: 7px 4px 7px 10px;
+  border-radius: 6px 0 0 6px;
+  color: var(--text-dim);
+  font-size: .82rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background .2s, color .2s;
+}
+
+.link:hover,
+.wrap:hover .link,
+.link[aria-current="page"] {
+  color: var(--text);
+}
+
+.link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 4px;
+  bottom: 2px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--blue);
+}
+
+.toggle {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 0 6px 6px 0;
+  background: transparent;
+  color: var(--text-dim);
+}
+
+.wrap:hover .toggle {
+  color: var(--text);
+}
+
+.chev {
+  transform: rotate(90deg);
+  transition: transform .3s var(--ease-out);
+}
+
+.chevOpen {
+  transform: rotate(-90deg);
+}
+
+/* the panel: full width under the bar */
+.panel {
+  position: fixed;
+  top: calc(var(--bar-h) + 6px);
+  /* sits between the tool palette and the layers panel, over the canvas */
+  left: calc(var(--tools-w) + 12px);
+  right: calc(var(--layers-w) + 12px);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(240px, 1.15fr);
+  gap: 0;
+  padding: 26px;
+  border: 1px solid var(--line-2);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--panel) 92%, transparent);
+  backdrop-filter: blur(18px) saturate(1.2);
+  box-shadow: 0 30px 60px -24px rgb(0 0 0 / .55);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity .18s, transform .25s var(--ease-out), visibility 0s .18s;
+}
+
+.open {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity .3s, transform .4s var(--ease-out), visibility 0s;
+}
+
+/* links rise in one after another as it opens */
+.column li {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity .2s, transform .2s;
+}
+
+.open .column li {
+  opacity: 1;
+  transform: none;
+  transition: opacity .4s var(--delay), transform .5s var(--ease-out) var(--delay);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .open,
+  .column li,
+  .open .column li {
+    transform: none;
+    transition: none;
+  }
+}
+
+.column {
+  padding: 0 20px;
+}
+
+.column:first-child {
+  padding-inline-start: 6px;
+}
+
+.column + .column {
+  border-inline-start: 1px solid var(--line);
+}
+
+.head {
+  margin: 0 0 18px;
+  color: var(--text-dim);
+  font-size: 10px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.column ul,
+.card ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: inline-block;
+  padding: 6px 0;
+  color: var(--text);
+  font: 500 .95rem/1.25 var(--f-display);
+  letter-spacing: -.01em;
+  text-decoration: none;
+  transition: color .2s, transform .3s var(--ease-out);
+}
+
+.item:hover,
+.item:focus-visible {
+  color: var(--blue);
+  transform: translateX(4px);
+}
+
+:global([dir="rtl"]) .item:hover,
+:global([dir="rtl"]) .item:focus-visible {
+  transform: translateX(-4px);
+}
+
+/* "how I work" card, on its own lighter tile */
+.card {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  margin-inline-start: 12px;
+  padding: 20px;
+  border-radius: 12px;
+  background: var(--panel-2);
+}
+
+.card .head {
+  margin: 0;
+}
+
+.card ol {
+  display: grid;
+  gap: 12px;
+}
+
+.card b {
+  display: block;
+  color: var(--text);
+  font: 600 .88rem/1.25 var(--f-display);
+}
+
+.card span {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-top: 2px;
+  color: var(--text-dim);
+  font-size: .74rem;
+  line-height: 1.4;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.all {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  justify-self: start;
+  color: var(--blue);
+  font-size: .8rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.all:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 1180px) {
+  .panel {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    row-gap: 20px;
+  }
+
+  .card {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+
+  .card ol {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
