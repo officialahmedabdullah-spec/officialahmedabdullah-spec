@@ -1,5 +1,6 @@
 -- ================================================================
--- Studio designs — run once in Supabase → SQL Editor.
+-- Studio designs + footer doodles — run in Supabase → SQL Editor
+-- (safe to run again).
 --
 --   • anyone can SEND a design from /studio, always stored unapproved
 --   • visitors can only SEE approved designs (the gallery on /studio)
@@ -10,11 +11,16 @@
 create table if not exists public.designs (
   id          uuid primary key default gen_random_uuid(),
   created_at  timestamptz not null default now(),
-  name        text not null check (char_length(name) between 2 and 80),
+  name        text check (char_length(name) between 1 and 80),   -- empty = "Anonymous"
   title       text check (char_length(title) <= 80),
   image_url   text not null check (char_length(image_url) <= 500),
   approved    boolean not null default false
 );
+
+-- if you ran an older version of this file: make the name optional
+alter table public.designs alter column name drop not null;
+alter table public.designs drop constraint if exists designs_name_check;
+alter table public.designs add constraint designs_name_check check (char_length(name) between 1 and 80);
 
 create index if not exists designs_approved_created_idx on public.designs (approved, created_at desc);
 
