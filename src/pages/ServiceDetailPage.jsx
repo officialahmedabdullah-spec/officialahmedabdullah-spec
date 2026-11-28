@@ -59,10 +59,20 @@ export default function ServiceDetailPage() {
         title={service.heading.join(" ")}
         lede={service.lead}
         aside={
-          <div data-cmyk-group data-cursor="view" data-cursor-label={t("caseStudy.cmyk")}>
-            <CmykImage src={asset(service.image)} alt={t("service.sampleAlt", { title: service.title })} ratio="4 / 5" />
-            <p className={cx(styles.caption, "mono")}>{service.caption}</p>
-          </div>
+          service.image ? (
+            <div data-cmyk-group data-cursor="view" data-cursor-label={t("caseStudy.cmyk")}>
+              <CmykImage src={asset(service.image)} alt={t("service.sampleAlt", { title: service.title })} ratio="4 / 5" />
+              <p className={cx(styles.caption, "mono")}>{service.caption}</p>
+            </div>
+          ) : (
+            // no real sample yet: an icon tile instead of borrowed work
+            <div>
+              <div className={styles.iconTile} aria-hidden="true">
+                <Icon name={service.icon} size={96} strokeWidth={1.1} />
+              </div>
+              <p className={cx(styles.caption, "mono")}>{service.caption}</p>
+            </div>
+          )
         }
       >
         <div className={styles.actions}>

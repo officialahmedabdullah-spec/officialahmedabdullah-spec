@@ -6,22 +6,19 @@ import { cx } from "@/lib/utils";
 import { Icon } from "@/components/ui/Icon";
 import styles from "./MegaMenu.module.css";
 
-// The panel's columns (labels in i18n: mega.cols.*). A string is a service
-// slug with its own page; { item } is an offer with no page yet — its label
-// is mega.items.<item> and it links to /contact. Each service appears once.
+// The panel's columns (labels in i18n: mega.cols.*): service slugs, each once.
 const COLUMNS = [
   { id: "brand", items: ["logo-design", "product-labeling"] },
   { id: "print", items: ["flyer-creation", "poster-design", "canvas-wall-decals"] },
-  { id: "design", items: ["web-design", "ui-ux-design", { item: "animations" }] },
-  { id: "build", items: [{ item: "applications" }, { item: "aiImplementations" }, { item: "aiAutomation" }, { item: "configurators" }, { item: "maintenance" }] },
-  { id: "film", items: [{ item: "corporateVideos" }, { item: "eventFilms" }, { item: "photography" }] },
-  { id: "content", items: ["social-media-covers", "infographics", { item: "campaign" }, { item: "copy" }, { item: "ads" }] },
+  { id: "design", items: ["web-design", "ui-ux-design", "animations"] },
+  { id: "build", items: ["applications", "ai-implementations", "ai-automation", "3d-configurators", "maintenance-hosting"] },
+  { id: "film", items: ["corporate-videos", "event-films", "photography"] },
+  { id: "content", items: ["social-media-covers", "infographics", "campaign-content", "copy", "ads"] },
 ];
 
-const resolve = (entry) => {
-  if (typeof entry !== "string") return { key: entry.item, to: "/contact", label: t(`mega.items.${entry.item}`) };
-  const service = getService(entry);
-  return service && { key: entry, to: `/services/${entry}`, label: service.title };
+const resolve = (slug) => {
+  const service = getService(slug);
+  return service && { key: slug, to: `/services/${slug}`, label: service.title };
 };
 
 /* "Services" in the top bar: hover (or the chevron, for keyboards) opens a

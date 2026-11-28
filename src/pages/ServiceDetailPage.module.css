@@ -131,3 +131,12 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* stands in for the sample image on services without published work yet */
+.iconTile {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 5;
+  background: var(--ink);
+  color: var(--signal);
+}
