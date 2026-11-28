@@ -6,13 +6,23 @@ import { cx } from "@/lib/utils";
 import { Icon } from "@/components/ui/Icon";
 import styles from "./MegaMenu.module.css";
 
-// services grouped into the panel's columns (labels in i18n: mega.cols.*)
+// The panel's columns (labels in i18n: mega.cols.*). A string is a service
+// slug with its own page; { item } is an offer with no page yet — its label
+// is mega.items.<item> and it links to /contact. Each service appears once.
 const COLUMNS = [
-  { id: "brand", slugs: ["logo-design", "product-labeling"] },
-  { id: "print", slugs: ["flyer-creation", "poster-design", "canvas-wall-decals"] },
-  { id: "digital", slugs: ["web-design", "ui-ux-design"] },
-  { id: "social", slugs: ["social-media-covers", "infographics"] },
+  { id: "brand", items: ["logo-design", "product-labeling"] },
+  { id: "print", items: ["flyer-creation", "poster-design", "canvas-wall-decals"] },
+  { id: "design", items: ["web-design", "ui-ux-design", { item: "animations" }] },
+  { id: "build", items: [{ item: "applications" }, { item: "aiImplementations" }, { item: "aiAutomation" }, { item: "configurators" }, { item: "maintenance" }] },
+  { id: "film", items: [{ item: "corporateVideos" }, { item: "eventFilms" }, { item: "photography" }] },
+  { id: "content", items: ["social-media-covers", "infographics", { item: "campaign" }, { item: "copy" }, { item: "ads" }] },
 ];
+
+const resolve = (entry) => {
+  if (typeof entry !== "string") return { key: entry.item, to: "/contact", label: t(`mega.items.${entry.item}`) };
+  const service = getService(entry);
+  return service && { key: entry, to: `/services/${entry}`, label: service.title };
+};
 
 /* "Services" in the top bar: hover (or the chevron, for keyboards) opens a
    full-width panel with every service in four columns and a "how I work"
@@ -70,13 +80,11 @@ export default function MegaMenu({ page }) {
               <div key={column.id} className={styles.column}>
                 <p className={cx(styles.head, "mono")}>{t(`mega.cols.${column.id}`)}</p>
                 <ul>
-                  {column.slugs.map((slug, i) => {
-                    const service = getService(slug);
-                    if (!service) return null;
+                  {column.items.map(resolve).filter(Boolean).map((link, i) => {
                     return (
-                      <li key={slug} style={{ "--delay": `${0.04 * (c + i)}s` }}>
-                        <Link to={`/services/${slug}`} className={styles.item}>
-                          {service.title}
+                      <li key={link.key} style={{ "--delay": `${0.03 * (c + i)}s` }}>
+                        <Link to={link.to} className={styles.item}>
+                          {link.label}
                         </Link>
                       </li>
                     );

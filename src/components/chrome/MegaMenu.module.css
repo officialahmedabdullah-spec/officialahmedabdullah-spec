@@ -66,7 +66,7 @@
   left: calc(var(--tools-w) + 12px);
   right: calc(var(--layers-w) + 12px);
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(240px, 1.15fr);
+  grid-template-columns: repeat(6, minmax(0, 1fr)) minmax(220px, 1.2fr);
   gap: 0;
   padding: 26px;
   border: 1px solid var(--line-2);
@@ -111,7 +111,7 @@
 }
 
 .column {
-  padding: 0 20px;
+  padding: 0 16px;
 }
 
 .column:first-child {
@@ -141,7 +141,7 @@
   display: inline-block;
   padding: 6px 0;
   color: var(--text);
-  font: 500 .95rem/1.25 var(--f-display);
+  font: 500 .9rem/1.25 var(--f-display);
   letter-spacing: -.01em;
   text-decoration: none;
   transition: color .2s, transform .3s var(--ease-out);
@@ -210,9 +210,10 @@
   text-decoration: underline;
 }
 
-@media (max-width: 1180px) {
+/* six columns need room: below this the card moves under them */
+@media (max-width: 1500px) {
   .panel {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     row-gap: 20px;
   }
 
