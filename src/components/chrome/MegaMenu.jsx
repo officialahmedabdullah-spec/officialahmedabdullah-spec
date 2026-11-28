@@ -11,7 +11,7 @@ const COLUMNS = [
   { id: "brand", items: ["logo-design", "product-labeling"] },
   { id: "print", items: ["flyer-creation", "poster-design", "canvas-wall-decals"] },
   { id: "design", items: ["web-design", "ui-ux-design", "animations"] },
-  { id: "build", items: ["applications", "ai-implementations", "ai-automation", "3d-configurators", "maintenance-hosting"] },
+  { id: "build", items: ["applications", "ai-implementations", "ai-automation", "maintenance-hosting"] },
   { id: "film", items: ["corporate-videos", "event-films", "photography"] },
   { id: "content", items: ["social-media-covers", "infographics", "campaign-content", "copy", "ads"] },
 ];
